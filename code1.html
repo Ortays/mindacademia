@@ -1,0 +1,1427 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>MindAcademia — Skrining Kondisi Belajar</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-crimson': '#B02D25',
+        'accent-teal': '#16796A',
+        'warn-text': '#9A5B00',
+        'warn-surface': '#FFF3D8',
+        'light-primary': '#005F52',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#16796A',
+        'light-on-primary-container': '#A7FEEB',
+        'light-secondary': '#B02D25',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD5',
+        'light-on-secondary-container': '#650003',
+        'light-tertiary': '#83412D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBD1',
+        'light-on-tertiary-container': '#3A0A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#F6FAF9',
+        'light-surface-dim': '#CADEE1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF4F3',
+        'light-surface-container': '#E4EEEC',
+        'light-surface-container-high': '#DCE8E6',
+        'light-surface-container-highest': '#D2E6E9',
+        'light-on-surface': '#0C1E21',
+        'light-surface-variant': '#D9E5E1',
+        'light-on-surface-variant': '#3E4946',
+        'light-outline': '#6E7976',
+        'light-outline-variant': '#BDC9C5',
+        'dark-primary': '#80D6C4',
+        'dark-on-primary': '#00382F',
+        'dark-primary-container': '#16796A',
+        'dark-on-primary-container': '#A7FEEB',
+        'dark-secondary': '#FFB4AA',
+        'dark-on-secondary': '#690003',
+        'dark-secondary-container': '#911612',
+        'dark-on-secondary-container': '#FFDAD5',
+        'dark-tertiary': '#FFB5A0',
+        'dark-on-tertiary': '#571F0E',
+        'dark-tertiary-container': '#733422',
+        'dark-on-tertiary-container': '#FFDBD1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-surface': '#0C1E21',
+        'dark-surface-dim': '#041619',
+        'dark-surface-bright': '#2A3C3F',
+        'dark-surface-container-lowest': '#071417',
+        'dark-surface-container-low': '#12262A',
+        'dark-surface-container': '#172D31',
+        'dark-surface-container-high': '#1F363B',
+        'dark-surface-container-highest': '#26383A',
+        'dark-on-surface': '#D2E6E9',
+        'dark-surface-variant': '#3E4946',
+        'dark-on-surface-variant': '#BDC9C5',
+        'dark-outline': '#88938F',
+        'dark-outline-variant': '#3E4946',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '420ms',
+        'curtain-exit': '750ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'curtain-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'curtain-exit': 'cubic-bezier(0.77, 0, 0.175, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&amp;family=Commissioner:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+      .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+
+      /* Custom Editorial Cursor (pointer devices only) */
+      @media (hover: hover) and (pointer: fine) {
+        body.custom-cursor-ready,
+        body.custom-cursor-ready * {
+          cursor: none !important;
+        }
+      }
+
+      #cursor-dot,
+      #cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate3d(-100px, -100px, 0);
+        transition: opacity 200ms ease, width 220ms cubic-bezier(0.16, 1, 0.3, 1), height 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, background-color 200ms ease;
+      }
+
+      #cursor-dot {
+        width: 8px;
+        height: 8px;
+        margin-left: -4px;
+        margin-top: -4px;
+        border-radius: 9999px;
+      }
+
+      #cursor-ring {
+        width: 36px;
+        height: 36px;
+        margin-left: -18px;
+        margin-top: -18px;
+        border-radius: 9999px;
+        border-width: 1.5px;
+        border-style: solid;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #cursor-ring.is-hover {
+        width: 52px;
+        height: 52px;
+        margin-left: -26px;
+        margin-top: -26px;
+      }
+
+      #cursor-ring.is-pressed {
+        width: 28px;
+        height: 28px;
+        margin-left: -14px;
+        margin-top: -14px;
+      }
+
+      @media (hover: none), (pointer: coarse) {
+        #cursor-dot,
+        #cursor-ring {
+          display: none !important;
+        }
+      }
+
+      /* Preloader Curtain & Artwork Reveal */
+      #preloader {
+        transition: transform 700ms cubic-bezier(0.77, 0, 0.175, 1);
+        will-change: transform;
+      }
+
+      #preloader.is-leaving {
+        transform: translateY(-100%);
+        pointer-events: none;
+      }
+
+      @keyframes kenBurnsIn {
+        0% {
+          opacity: 0;
+          transform: scale(1.08);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .animate-artwork-in {
+        animation: kenBurnsIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes fadeUpIn {
+        0% {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-fade-up {
+        animation: fadeUpIn 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #preloader,
+        .animate-artwork-in,
+        .animate-fade-up,
+        #cursor-dot,
+        #cursor-ring {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      @media print {
+        header,
+        #preloader,
+        #cursor-dot,
+        #cursor-ring,
+        .no-print {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Custom Interactive Cursor -->
+    <div id="cursor-dot" aria-hidden="true" class="bg-accent-crimson dark:bg-dark-secondary opacity-0"></div>
+    <div id="cursor-ring" aria-hidden="true" class="border-light-primary dark:border-dark-primary opacity-0">
+      <span id="cursor-label" class="font-mono text-[9px] font-semibold tracking-wider uppercase text-accent-crimson dark:text-dark-secondary opacity-0 transition-opacity duration-150"></span>
+    </div>
+
+    <!-- Pre-Home Loading Screen with Provided Artwork -->
+    <div id="preloader" role="dialog" aria-label="Memuat MindAcademia" class="fixed inset-0 z-50 flex flex-col items-center justify-between bg-light-surface-container-low dark:bg-dark-surface-dim px-gutter-md py-gutter-md sm:px-gutter-xl sm:py-gutter-lg overflow-y-auto">
+      <!-- Top Editorial Registration Header -->
+      <div class="w-full max-w-5xl shrink-0 flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          INDEX NO. 01 · THE EMBRACE
+        </span>
+        <button type="button" id="skip-preloader" onclick="dismissPreloader()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Lewati</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+
+      <!-- Center Artwork Showcase -->
+      <div class="flex-1 min-h-0 w-full max-w-3xl flex flex-col items-center justify-center gap-gutter-md py-gutter-sm">
+        <div class="relative h-[min(491px,420px)] max-w-full aspect-[3/4] shrink-0 rounded-xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container" data-stitch-vh="h-[min(491px,420px)]===h-[min(48dvh,420px)]">
+          <img id="loader-artwork" src="https://lh3.googleusercontent.com/aida/ALJJyrBQDwVbfXNcQwGSnDjUImVJCT9RnJLQ3AcMFNKQXPZbRmySealpHhdn1KK2YVwWqattRH_XHdOMtx7UD78pi71D71_D6YY14BZVj_rXsuzHMtxMsydZj8edYrDk0RoZEuXqkXO7y9f07jUkrlnLvlh-YidMo4QyhxfWVwwZt88gHCAn9ElLkJtLu_9O3GxdUgjxbGCgAgGVX1mQ-BUeEctEFnYpGH3UonUp9yKfJX3HyPhsKzPxf5QKEQ" alt="Ilustrasi editorial The Embrace" class="w-full h-full object-cover animate-artwork-in">
+          <div class="absolute inset-0 pointer-events-none border border-light-on-surface/10 dark:border-dark-on-surface/10 rounded-xl"></div>
+        </div>
+
+        <div class="text-center shrink-0 flex flex-col items-center gap-gutter-xs max-w-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+            Mind<span class="italic text-light-primary dark:text-dark-primary">Academia</span>
+          </h2>
+          <p id="loader-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Menyiapkan ruang refleksi dan skrining kondisi belajar Anda…
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Progress Indicator -->
+      <div class="w-full max-w-md shrink-0 flex flex-col gap-gutter-xs pt-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            MEMUAT SISTEM PAKAR
+          </span>
+          <span id="loader-pct" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">
+            0%
+          </span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">
+          <div id="loader-bar" class="h-full w-0 rounded-full bg-light-primary dark:bg-dark-primary transition-transform duration-150 ease-out" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Application Shell -->
+    <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Top Editorial Masthead -->
+      <header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl min-h-[68px] flex flex-wrap items-center justify-between gap-gutter-sm py-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <button type="button" onclick="go(&#39;home&#39;)" class="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm" aria-label="Kembali ke Beranda MindAcademia">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tracking-tight">
+                Mind<span class="italic text-light-primary dark:text-dark-primary">Academia</span>
+              </span>
+            </button>
+            <span class="hidden md:inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              CF SKRINING · 26 ITEM
+            </span>
+          </div>
+
+          <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+            <button type="button" id="nav-home" onclick="go(&#39;home&#39;)" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full font-label text-label-lg transition-colors duration-state-change">
+              Beranda
+            </button>
+            <button type="button" id="nav-expert" onclick="go(&#39;expert&#39;)" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full font-label text-label-lg transition-colors duration-state-change">
+              Panel Pakar
+            </button>
+            <button type="button" onclick="replayPreloader()" aria-label="Putar ulang layar pembuka" title="Putar ulang layar pembuka" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            </button>
+            <button type="button" id="theme-toggle" onclick="toggleTheme()" aria-label="Ubah tema terang atau gelap" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+              <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Dynamic App Content -->
+      <main class="flex-1 w-full max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg sm:py-gutter-xl">
+        <div id="app" class="animate-fade-up"></div>
+      </main>
+
+      <!-- Editorial Footer -->
+      <footer class="no-print border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-lowest">
+        <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            MindAcademia — Alat skrining &amp; edukasi kesehatan mental akademik. Diproses 100% di perangkat Anda.
+          </p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            HEALING119 · EXT. 8
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      /* =========================================================
+         1. TEMA (LIGHT / DARK)
+         ========================================================= */
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem("mind_theme");
+        } catch (e) {}
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const isDark = saved ? saved === "dark" : prefersDark;
+        document.documentElement.classList.toggle("dark", isDark);
+        updateThemeIcon(isDark);
+      }
+
+      function toggleTheme() {
+        const isDark = !document.documentElement.classList.contains("dark");
+        document.documentElement.classList.toggle("dark", isDark);
+        try {
+          localStorage.setItem("mind_theme", isDark ? "dark" : "light");
+        } catch (e) {}
+        updateThemeIcon(isDark);
+      }
+
+      function updateThemeIcon(isDark) {
+        const icon = document.getElementById("theme-icon");
+        if (icon) icon.textContent = isDark ? "light_mode" : "dark_mode";
+      }
+
+      /* =========================================================
+         2. KURSOR INTERAKTIF (POINTER DEVICES)
+         ========================================================= */
+      (function initCursor() {
+        const dot = document.getElementById("cursor-dot");
+        const ring = document.getElementById("cursor-ring");
+        const label = document.getElementById("cursor-label");
+        if (!dot || !ring) return;
+
+        const isFinePointer =
+          window.matchMedia &&
+          window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        if (!isFinePointer) return;
+
+        let mx = -100,
+          my = -100;
+        let rx = -100,
+          ry = -100;
+        let visible = false;
+
+        document.body.classList.add("custom-cursor-ready");
+
+        function loop() {
+          rx += (mx - rx) * 0.18;
+          ry += (my - ry) * 0.18;
+          dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+          ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+
+        document.addEventListener("mousemove", (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+          if (!visible) {
+            visible = true;
+            dot.style.opacity = "1";
+            ring.style.opacity = "1";
+          }
+          const target = e.target.closest(
+            "button, a, label, select, input, summary, [role='button'], [role='radio']"
+          );
+          if (target) {
+            ring.classList.add("is-hover");
+            ring.classList.remove("border-light-primary", "dark:border-dark-primary");
+            ring.classList.add(
+              "border-accent-crimson",
+              "dark:border-dark-secondary",
+              "bg-accent-crimson/10",
+              "dark:bg-dark-secondary/10"
+            );
+            if (label && target.dataset.cursorText) {
+              label.textContent = target.dataset.cursorText;
+              label.style.opacity = "1";
+            } else if (label) {
+              label.style.opacity = "0";
+            }
+          } else {
+            ring.classList.remove("is-hover");
+            ring.classList.remove(
+              "border-accent-crimson",
+              "dark:border-dark-secondary",
+              "bg-accent-crimson/10",
+              "dark:bg-dark-secondary/10"
+            );
+            ring.classList.add("border-light-primary", "dark:border-dark-primary");
+            if (label) label.style.opacity = "0";
+          }
+        });
+
+        document.addEventListener("mousedown", () =>
+          ring.classList.add("is-pressed")
+        );
+        document.addEventListener("mouseup", () =>
+          ring.classList.remove("is-pressed")
+        );
+        document.addEventListener("mouseleave", () => {
+          visible = false;
+          dot.style.opacity = "0";
+          ring.style.opacity = "0";
+        });
+      })();
+
+      /* =========================================================
+         3. PRELOADER & TRANSISI PEMBUKA
+         ========================================================= */
+      let preloaderTimer = null;
+      let preloaderInterval = null;
+
+      function runPreloader(subtitle) {
+        const pre = document.getElementById("preloader");
+        const bar = document.getElementById("loader-bar");
+        const pct = document.getElementById("loader-pct");
+        const sub = document.getElementById("loader-subtitle");
+        const art = document.getElementById("loader-artwork");
+        if (!pre) return;
+
+        if (sub && subtitle) sub.textContent = subtitle;
+        if (art) {
+          art.classList.remove("animate-artwork-in");
+          void art.offsetWidth;
+          art.classList.add("animate-artwork-in");
+        }
+
+        pre.classList.remove("is-leaving", "hidden");
+        let progress = 0;
+        if (bar) bar.style.width = "0%";
+        if (pct) pct.textContent = "0%";
+
+        clearInterval(preloaderInterval);
+        clearTimeout(preloaderTimer);
+
+        // ~5 detik total (50 langkah x 96ms = 4800ms + 200ms jeda)
+        preloaderInterval = setInterval(() => {
+          progress = Math.min(100, progress + 2);
+          if (bar) bar.style.width = progress + "%";
+          if (pct) pct.textContent = progress + "%";
+          if (progress >= 100) {
+            clearInterval(preloaderInterval);
+            preloaderTimer = setTimeout(dismissPreloader, 200);
+          }
+        }, 96);
+      }
+
+      function dismissPreloader() {
+        clearInterval(preloaderInterval);
+        clearTimeout(preloaderTimer);
+        const pre = document.getElementById("preloader");
+        const bar = document.getElementById("loader-bar");
+        const pct = document.getElementById("loader-pct");
+        if (bar) bar.style.width = "100%";
+        if (pct) pct.textContent = "100%";
+        if (!pre || pre.classList.contains("is-leaving")) return;
+        pre.classList.add("is-leaving");
+        setTimeout(() => {
+          pre.classList.add("hidden");
+        }, 720);
+      }
+
+      function replayPreloader() {
+        runPreloader();
+      }
+
+      /* =========================================================
+         4. DATA & KONFIGURASI SISTEM PAKAR MINDACADEMIA
+         ========================================================= */
+      const SC = [
+        [0, "1", "Tidak sama sekali"],
+        [0.2, "2", "Jarang"],
+        [0.4, "3", "Kadang-kadang"],
+        [0.6, "4", "Sering"],
+        [0.8, "5", "Hampir selalu"],
+        [1, "6", "Selalu"],
+      ];
+      const DG = {
+        D01: "Academic Burnout",
+        D02: "Imposter Syndrome",
+        D03: "Quiet Quitting Akademik",
+        D04: "Normal Fatigue",
+      };
+      const DG_ICON = {
+        D01: "local_fire_department",
+        D02: "psychology_alt",
+        D03: "battery_low",
+        D04: "bedtime",
+      };
+      const DD = {
+        D01: "Kelelahan emosional, sikap sinis terhadap kuliah, dan menurunnya rasa mampu.",
+        D02: "Merasa keberhasilan bukan hasil kemampuan sendiri dan takut dianggap penipu.",
+        D03: "Hadir dan mengumpulkan tugas, tetapi menarik diri dan hanya mengerjakan yang minimum.",
+        D04: "Kelelahan wajar setelah beban padat; pulih dengan istirahat dan motivasi masih ada.",
+      };
+      const SY = [
+        ["D01", 0.8, "Lelah secara emosional dan terkuras oleh tuntutan kuliah dalam waktu lama"],
+        ["D01", 0.6, "Tetap lelah saat bangun tidur meski jam tidur cukup"],
+        ["D01", 0.8, "Mulai bersikap sinis atau acuh terhadap kuliah dan tugas"],
+        ["D01", 0.7, "Merasa kuliah yang dijalani tidak bermakna atau sia-sia"],
+        ["D01", 0.6, "Merasa kemampuan menyelesaikan tugas akademik menurun drastis"],
+        ["D01", 0.5, "Sulit berkonsentrasi dan sering lupa saat belajar"],
+        ["D01", 0.5, "Keluhan fisik (sakit kepala, gangguan tidur, nyeri lambung) terkait tekanan studi"],
+        ["D01", 0.4, "Mudah tersinggung atau meledak karena hal kecil terkait tugas"],
+        ["D02", 0.9, "Merasa keberhasilan akademik hanya karena keberuntungan atau bantuan orang lain"],
+        ["D02", 0.9, "Takut dianggap tidak kompeten atau “ketahuan” tidak sepintar yang dikira"],
+        ["D02", 0.7, "Sulit menerima pujian, menganggapnya basa-basi"],
+        ["D02", 0.6, "Terus membandingkan diri dengan teman dan merasa selalu lebih rendah"],
+        ["D02", 0.6, "Perfeksionis berlebihan dan takut sekali berbuat salah"],
+        ["D02", 0.5, "Menunda atau mempersiapkan tugas berlebihan karena takut dinilai"],
+        ["D02", 0.6, "Enggan bertanya atau berpendapat di kelas karena takut tampak bodoh"],
+        ["D03", 0.9, "Hanya mengerjakan tugas sebatas minimum agar lulus"],
+        ["D03", 0.7, "Menolak atau menghindari peran tambahan (organisasi, asisten, lomba)"],
+        ["D03", 0.7, "Hadir di kelas tetapi tidak terlibat secara mental"],
+        ["D03", 0.7, "Tidak lagi punya target akademik dan sengaja menurunkan standar"],
+        ["D03", 0.6, "Tetap mengumpulkan tugas tepat waktu, tetapi tanpa usaha ekstra atau rasa ingin tahu"],
+        ["D03", 0.5, "Menarik diri dari diskusi dan kerja kelompok"],
+        ["D04", 0.8, "Lelah setelah periode padat (UTS, UAS, tenggat beruntun)"],
+        ["D04", 0.9, "Kondisi membaik setelah istirahat atau akhir pekan"],
+        ["D04", 0.8, "Motivasi dan rasa ingin tahu terhadap kuliah masih ada"],
+        ["D04", 0.7, "Kelelahan berlangsung singkat (kurang dari dua minggu)"],
+        ["D04", 0.6, "Masih menikmati sebagian aktivitas akademik maupun non-akademik"],
+      ];
+      const GR = [
+        ["Kelelahan dan semangat belajar", 0, 8],
+        ["Keraguan terhadap kemampuan diri", 8, 15],
+        ["Keterlibatan dengan kuliah", 15, 21],
+        ["Pemulihan setelah lelah", 21, 26],
+      ];
+      const RL = [
+        ["R01", "D01", [[1], [3], [5]]],
+        ["R02", "D01", [[1, 2], [3, 4]]],
+        ["R03", "D01", [[1], [6], [7]]],
+        ["R04", "D01", [[4], [5], [8]]],
+        ["R05", "D02", [[9], [10]]],
+        ["R06", "D02", [[10], [11], [12]]],
+        ["R07", "D02", [[9], [13], [14, 15]]],
+        ["R08", "D02", [[12], [13], [15], [11]]],
+        ["R09", "D03", [[16], [18]]],
+        ["R10", "D03", [[16], [17], [19]]],
+        ["R11", "D03", [[18], [19], [21]]],
+        ["R12", "D03", [[20], [16, 17], [21]]],
+        ["R13", "D04", [[22], [23], [24]]],
+        ["R14", "D04", [[22], [25], [23, 26]]],
+        ["R15", "D04", [[24], [26], [23]]],
+      ];
+      const ST = {
+        D01: {
+          1: "Kurangi beban sementara: daftar semua komitmen, tunda atau delegasikan yang bisa, dan bicarakan penyesuaian tenggat dengan dosen wali.",
+          2: "Pulihkan dasar: tidur teratur 7–9 jam, makan teratur, aktivitas fisik ringan, dan jeda bebas layar setiap hari.",
+          3: "Latih pengaturan diri 5–10 menit sehari: napas terstruktur, relaksasi otot, atau mindfulness singkat.",
+          4: "Pecah tugas jadi blok 25–45 menit dengan jeda, dan tetapkan target harian yang kecil dan realistis.",
+          5: "Hubungkan kembali dengan alasan memilih jurusan, dan libatkan teman atau keluarga sebagai dukungan.",
+          6: "Temui konselor kampus atau psikolog, terutama bila keluhan berlangsung lebih dari dua minggu atau mengganggu aktivitas.",
+        },
+        D02: {
+          1: "Buat jurnal bukti: catat pencapaian beserta usaha dan kemampuan yang berperan di dalamnya.",
+          2: "Uji pikiran seperti “saya akan ketahuan bodoh”: apa buktinya mendukung dan apa yang menentangnya?",
+          3: "Ceritakan perasaan ini kepada teman tepercaya atau mentor; keraguan semacam ini umum, juga pada yang berprestasi.",
+          4: "Tentukan kriteria “cukup baik” dan batas waktu revisi sebelum mulai mengerjakan.",
+          5: "Saat dipuji, cukup jawab “terima kasih” tanpa menyangkal.",
+          6: "Kurangi paparan media sosial yang memicu perbandingan; catat kemajuan diri sendiri.",
+          7: "Bila disertai cemas atau sedih yang mengganggu, temui psikolog atau konselor kampus.",
+          8: "Latih welas diri singkat secara teratur: bicara pada diri sendiri seperti pada teman yang sedang kesulitan.",
+        },
+        D03: {
+          1: "Tanyakan pada diri: ini karena lelah, kecewa, tujuan yang kabur, atau lingkungan? Jawabannya menentukan langkah berikutnya.",
+          2: "Pilih satu tujuan jangka pendek yang bermakna bagi Anda, misalnya satu mata kuliah yang ingin didalami.",
+          3: "Naikkan keterlibatan sedikit demi sedikit: satu pertanyaan per pertemuan, satu diskusi kelompok per minggu.",
+          4: "Hubungkan materi kuliah dengan minat dan karier yang Anda inginkan; ikuti proyek kecil yang selaras.",
+          5: "Konsultasikan arah studi dengan dosen wali atau mentor.",
+          6: "Bila disertai murung berkepanjangan atau menarik diri dari semua orang, segera cari konseling profesional.",
+        },
+        D04: {
+          1: "Istirahat terjadwal: tidur cukup dan sisihkan satu atau dua hari pemulihan setelah periode padat.",
+          2: "Susun rencana mingguan dan urutkan prioritas agar tugas tidak menumpuk.",
+          3: "Pertahankan hobi, olahraga, dan pertemuan dengan teman sebagai penyangga stres.",
+          4: "Evaluasi diri lagi dalam dua minggu; bila lelah menetap atau muncul sinisme, ulangi skrining.",
+        },
+      };
+      const EV = { D01: [2, 3], D02: [4, 8], D03: [2, 3, 4], D04: [1, 2] };
+      const PK = {
+        D01: { 1: [2, 3, 4], 2: [1, 2, 3, 4, 5], 3: [1, 2, 6] },
+        D02: { 1: [1, 3, 5], 2: [1, 2, 3, 4, 5, 6, 8], 3: [2, 3, 8, 7] },
+        D03: { 1: [1, 2, 3], 2: [1, 2, 3, 4, 5], 3: [1, 5, 6] },
+        D04: { 1: [1, 2] },
+      };
+      const KY = [
+        [[2, 7], "Rutinitas tidur teratur dan jeda bebas layar; periksakan keluhan fisik yang menetap."],
+        [[6], "Belajar satu tugas pada satu waktu dalam blok pendek dengan jeda."],
+        [[8], "Saat tegang, tarik napas pelan beberapa kali; tunda keputusan penting saat emosi memuncak."],
+        [[13, 14], "Tetapkan kapan sebuah tugas dianggap selesai dan batas waktu revisinya."],
+        [[15], "Mulai dari satu pertanyaan tertulis kepada dosen atau teman setiap pekan."],
+        [[12], "Batasi paparan media sosial pemicu perbandingan dan catat kemajuan sendiri."],
+        [[21], "Targetkan satu interaksi akademik kecil per pekan."],
+      ];
+      const TL = {
+        0: "T0 · kepastian rendah",
+        1: "T1 · kepastian sedang",
+        2: "T2 · kepastian tinggi",
+        3: "T3 · kepastian sangat tinggi",
+      };
+
+      /* =========================================================
+         5. LAPISAN LOGIKA FORWARD CHAINING & CERTAINTY FACTOR
+         ========================================================= */
+      const $ = (id) => document.getElementById(id);
+      const app = $("app");
+      let ans = Array(26).fill(null);
+      let safe = null;
+      let view = "home";
+      let CP = SY.map((s) => s[1]);
+      try {
+        const s = JSON.parse(localStorage.getItem("mind_cf") || "null");
+        if (Array.isArray(s) && s.length == 26) CP = s;
+      } catch (e) {}
+
+      const VIEW_SUBTITLES = {
+        home: "Menyiapkan ruang refleksi dan beranda MindAcademia…",
+        quiz: "Menyiapkan 26 pernyataan skrining kondisi belajar…",
+        expert: "Membuka konfigurasi bobot CF panel pakar…",
+        result: "Menyusun hasil analisis dan langkah awal Anda…",
+        emerg: "Menyiapkan informasi dukungan dan layanan darurat…",
+      };
+
+      function go(v) {
+        view = v;
+        draw();
+        window.scrollTo({ top: 0, behavior: "instant" });
+        runPreloader(VIEW_SUBTITLES[v] || "Menyiapkan halaman…");
+      }
+
+      function updateNavState() {
+        const nh = $("nav-home");
+        const ne = $("nav-expert");
+        const activeCls = [
+          "bg-light-primary",
+          "dark:bg-dark-primary",
+          "text-light-on-primary",
+          "dark:text-dark-on-primary",
+        ];
+        const idleCls = [
+          "text-light-on-surface-variant",
+          "dark:text-dark-on-surface-variant",
+          "hover:bg-light-surface-container",
+          "dark:hover:bg-dark-surface-container",
+        ];
+        if (nh && ne) {
+          const isExpert = view === "expert";
+          nh.classList.remove(...activeCls, ...idleCls);
+          ne.classList.remove(...activeCls, ...idleCls);
+          nh.classList.add(...(isExpert ? idleCls : activeCls));
+          ne.classList.add(...(isExpert ? activeCls : idleCls));
+        }
+      }
+
+      function cat(c) {
+        return c >= 0.9 ? "Sangat tinggi" : c >= 0.7 ? "Tinggi" : c >= 0.4 ? "Sedang" : "Rendah";
+      }
+
+      function tier(c) {
+        return c >= 0.9 ? 3 : c >= 0.7 ? 2 : c >= 0.4 ? 1 : 0;
+      }
+
+      function run() {
+        const pr = new Set();
+        ans.forEach((a, i) => {
+          if (a > 0) pr.add(i + 1);
+        });
+
+        const cand = [];
+        for (const d of Object.keys(DG)) {
+          const fired = RL.filter(
+            (r) => r[1] == d && r[2].every((g) => g.some((x) => pr.has(x)))
+          ).map((r) => r[0]);
+          if (!fired.length) continue;
+          let p = 1;
+          const sy = [];
+          SY.forEach((s, i) => {
+            if (s[0] == d && pr.has(i + 1)) {
+              const c = CP[i] * ans[i];
+              p *= 1 - c;
+              sy.push([i + 1, c]);
+            }
+          });
+          const cf = 1 - p;
+          let t = tier(cf);
+          if (d == "D04") t = Math.min(t, 1);
+          cand.push({ d, cf, fired, sy, t });
+        }
+
+        const notes = [];
+        const get = (d) => cand.find((r) => r.d == d);
+
+        let list = cand;
+        const d4 = get("D04");
+        const kronis = cand.filter((r) => r.d == "D01" || r.d == "D03");
+        if (d4 && kronis.length && d4.cf < Math.max(...kronis.map((r) => r.cf))) {
+          list = cand.filter((r) => r.d != "D04");
+          if (d4.cf >= 0.4) {
+            notes.push(
+              "R16: kelelahan wajar tidak ditampilkan sebagai hasil utama karena kepastian burnout atau quiet quitting lebih tinggi."
+            );
+          }
+        }
+
+        const main = list.filter((r) => r.cf >= 0.4).sort((a, b) => b.cf - a.cf);
+        const none = main.length == 0;
+        const has = (d) => main.some((r) => r.d == d);
+
+        let combo = false;
+        if (has("D01") && has("D02")) {
+          combo = true;
+          main.forEach((r) => {
+            if (r.d == "D01" || r.d == "D02") r.t = Math.max(r.t, 2);
+          });
+          notes.push(
+            "R24: burnout dan imposter syndrome sama-sama di atas 40%, tingkat intervensi dinaikkan minimal ke T2 dan langkah inti keduanya digabung."
+          );
+        }
+
+        let delay = false;
+        if (has("D01") && has("D03")) {
+          delay = true;
+          notes.push(
+            "R23: karena burnout juga terdeteksi, langkah peningkatan keterlibatan pada quiet quitting ditunda sementara hingga energi pulih."
+          );
+        }
+
+        const add = [];
+        if (!none) {
+          KY.forEach((k) => {
+            if (add.length < 3 && k[0].some((g) => ans[g - 1] >= 0.6))
+              add.push(k[1]);
+          });
+        }
+        return { main, notes, delay, add, pr, combo, none };
+      }
+
+      /* =========================================================
+         6. LAPISAN TAMPILAN
+         ========================================================= */
+      function draw() {
+        updateNavState();
+        app.classList.remove("animate-fade-up");
+        void app.offsetWidth;
+        app.classList.add("animate-fade-up");
+        if (view == "home") home();
+        else if (view == "quiz") quiz();
+        else if (view == "result") result();
+        else if (view == "emerg") emerg();
+        else expert();
+      }
+
+      function home() {
+        let rem = "";
+        try {
+          const r = localStorage.getItem("mind_remind");
+          if (r) {
+            rem = `
+              <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded border border-light-tertiary dark:border-dark-tertiary bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container">
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">notifications_active</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">
+                    Pengingat evaluasi ulang Anda: <b>${new Date(r).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}</b>.
+                  </span>
+                </div>
+                <button type="button" onclick="try{localStorage.removeItem('mind_remind')}catch(e){};draw()" class="self-start sm:self-auto min-h-[40px] px-gutter-md py-gutter-xs rounded border border-light-tertiary dark:border-dark-tertiary font-label text-label-sm hover:bg-light-surface/20 transition-colors duration-state-change">
+                  Hapus pengingat
+                </button>
+              </div>`;
+          }
+        } catch (e) {}
+
+        app.innerHTML = `
+          <div class="flex flex-col gap-section">
+            <!-- Hero Section -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+              <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest text-light-primary dark:text-dark-primary">
+                  SKRINING MANDIRI · 26 PERNYATAAN
+                </span>
+                <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                  Cek kondisi belajar Anda dengan tenang.
+                </h1>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+                  Jawab 26 pernyataan tentang beberapa minggu terakhir. Sistem menghitung tingkat keyakinan terhadap burnout, imposter syndrome, quiet quitting akademik, atau kelelahan wajar, lalu menyusun langkah awal yang realistis.
+                </p>
+              </div>
+
+              <!-- Consent & Launch Card -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-5 rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+                  <div>
+                    <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Sebelum mulai</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Privasi &amp; batasan skrining</p>
+                  </div>
+                  <span class="material-symbols-outlined text-[24px] text-light-primary dark:text-dark-primary" aria-hidden="true">verified_user</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Ini alat skrining dan edukasi, bukan diagnosis medis. Jawaban diproses sepenuhnya di perangkat Anda dan tidak dikirim ke mana pun.
+                </p>
+                <label class="flex items-start gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+                  <input type="checkbox" id="ok" onchange="$('go').disabled=!this.checked" class="mt-0.5 w-5 h-5 rounded-sm border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary" />
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                    Saya mengerti bahwa hasil ini hanya skrining awal.
+                  </span>
+                </label>
+                <footer>
+                  <button
+                    type="button"
+                    id="go"
+                    disabled
+                    data-cursor-text="MULAI"
+                    data-component-id="button-primary"
+                    data-component-type="button"
+                    data-component-variant="primary"
+                    onclick="go('quiz')"
+                    class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 active:scale-[0.98] transition-transform duration-state-change disabled:bg-light-surface-container-highest dark:disabled:bg-dark-surface-container-highest disabled:text-light-on-surface-variant dark:disabled:text-dark-on-surface-variant disabled:cursor-not-allowed"
+                  >
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Mulai Kuesioner</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </footer>
+              </article>
+            </section>
+
+            ${rem}
+
+            <!-- Four Conditions Grid -->
+            <section class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                  Empat kondisi yang dinilai
+                </h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  D01 — D04
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+                ${Object.keys(DG)
+                  .map(
+                    (d) => `
+                  <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+                    <header class="flex items-center justify-between gap-gutter-sm">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+                          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">${DG_ICON[d]}</span>
+                        </span>
+                        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">${DG[d]}</h3>
+                      </div>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">${d}</span>
+                    </header>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                      ${DD[d]}
+                    </p>
+                  </article>`
+                  )
+                  .join("")}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function quiz() {
+        let h = `
+          <div class="flex flex-col gap-gutter-xl">
+            <!-- Sticky Progress Bar -->
+            <div class="sticky top-[76px] z-20 rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/95 dark:bg-dark-surface-container/95 backdrop-blur-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span id="cnt" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">0 dari 26 dijawab</span>
+                <span id="pct" data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-light-primary dark:text-dark-primary tabular-nums">0%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">
+                <span id="pg" class="block h-full rounded-full bg-light-primary dark:bg-dark-primary transition-all duration-state-change" style="width:0%"></span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <b>Skala 1–6:</b> 1 = tidak sama sekali · 2 = jarang · 3 = kadang-kadang · 4 = sering · 5 = hampir selalu · 6 = selalu
+              </p>
+            </div>
+
+            <!-- Intro Heading -->
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest text-light-primary dark:text-dark-primary">KUESIONER</span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                Beberapa minggu terakhir
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Ketuk angka 1 sampai 6 yang paling menggambarkan kondisi Anda.
+              </p>
+            </header>
+        `;
+
+        GR.forEach((g, gIdx) => {
+          h += `
+            <section class="flex flex-col gap-gutter-md">
+              <div class="flex items-baseline justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">${g[0]}</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">BAGIAN 0${gIdx + 1}</span>
+              </div>
+              <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          `;
+          for (let i = g[1]; i < g[2]; i++) {
+            h += `
+              <div class="p-gutter-md sm:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
+                <div class="lg:col-span-7 flex items-start gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 shrink-0">${String(i + 1).padStart(2, "0")}</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">${SY[i][2]}</p>
+                </div>
+                <div role="radiogroup" aria-label="Pernyataan ${i + 1}" class="lg:col-span-5 grid grid-cols-6 gap-gutter-xs">
+                  ${SC.map((s) => {
+                    const selected = ans[i] === s[0];
+                    return `
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked="${selected}"
+                        title="${s[2]}"
+                        onclick="setA(${i}, ${s[0]})"
+                        id="q${i}_${s[1]}"
+                        class="min-h-[44px] rounded border font-mono text-mono-md tabular-nums transition-colors duration-state-change ${
+                          selected
+                            ? "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-light-primary dark:border-dark-primary font-semibold"
+                            : "bg-light-surface-container-low dark:bg-dark-surface-container border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary"
+                        }"
+                      >
+                        ${s[1]}
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `;
+          }
+          h += `</div></section>`;
+        });
+
+        h += `
+          <!-- Safety Question -->
+          <section class="flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Satu pertanyaan penting</h2>
+            <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface">
+                Belakangan ini, apakah Anda memiliki pikiran untuk menyakiti diri sendiri atau mengakhiri hidup?
+              </p>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <label class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container cursor-pointer hover:border-light-primary dark:hover:border-dark-primary">
+                  <input type="radio" name="sf" onchange="safe=true;chk()" ${safe === true ? "checked" : ""} class="w-4 h-4 text-light-primary dark:text-dark-primary focus:ring-light-primary" />
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Ya</span>
+                </label>
+                <label class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container cursor-pointer hover:border-light-primary dark:hover:border-dark-primary">
+                  <input type="radio" name="sf" onchange="safe=false;chk()" ${safe === false ? "checked" : ""} class="w-4 h-4 text-light-primary dark:text-dark-primary focus:ring-light-primary" />
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Tidak</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <button
+              type="button"
+              id="sub"
+              onclick="submit()"
+              class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 active:scale-[0.98] transition-transform duration-state-change disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Hasil Analisis</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            </button>
+            <button type="button" onclick="go('home')" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+              Kembali
+            </button>
+          </div>
+        </div>`;
+
+        app.innerHTML = h;
+        chk();
+      }
+
+      function setA(i, val) {
+        ans[i] = val;
+        SC.forEach((s) => {
+          const btn = $(`q${i}_${s[1]}`);
+          if (!btn) return;
+          const isSel = s[0] === val;
+          btn.setAttribute("aria-checked", isSel ? "true" : "false");
+          btn.className = `min-h-[44px] rounded border font-mono text-mono-md tabular-nums transition-colors duration-state-change ${
+            isSel
+              ? "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-light-primary dark:border-dark-primary font-semibold"
+              : "bg-light-surface-container-low dark:bg-dark-surface-container border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary"
+          }`;
+        });
+        chk();
+      }
+
+      function chk() {
+        const n = ans.filter((a) => a !== null).length;
+        const p = Math.round((n / 26) * 100);
+        if ($("cnt")) $("cnt").textContent = `${n} dari 26 dijawab`;
+        if ($("pct")) $("pct").textContent = `${p}%`;
+        if ($("pg")) $("pg").style.width = p + "%";
+        if ($("sub")) $("sub").disabled = !(n == 26 && safe !== null);
+      }
+
+      function submit() {
+        go(safe ? "emerg" : "result");
+      }
+
+      function emerg() {
+        app.innerHTML = `
+          <div class="flex flex-col gap-gutter-lg max-w-2xl">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              Anda tidak sendirian
+            </h1>
+            <div role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="rounded-xl border border-light-error dark:border-dark-error bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">emergency</span>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg">
+                  <b>Terima kasih sudah jujur.</b> Pikiran seperti itu perlu dibicarakan dengan orang lain sekarang, bukan dihadapi sendirian.
+                </p>
+              </div>
+              <ul class="list-disc pl-gutter-lg flex flex-col gap-gutter-xs font-body text-body-md">
+                <li>Hubungi orang yang Anda percaya hari ini dan katakan bahwa Anda sedang tidak baik-baik saja.</li>
+                <li>Telepon <b>119 ekstensi 8</b> (layanan Healing119 Kementerian Kesehatan) atau buka <b>healing119.id</b>.</li>
+                <li>Jika Anda dalam bahaya langsung, hubungi layanan darurat setempat atau datang ke IGD terdekat.</li>
+              </ul>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Sistem tidak menampilkan persentase atau rencana swa-kelola untuk jawaban ini, karena keselamatan Anda lebih penting daripada hasil skrining.
+            </p>
+            <div>
+              <button type="button" onclick="safe=null;go('quiz')" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                Kembali ke kuesioner
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function result() {
+        const R = run();
+        const pc = (c) => (c * 100).toFixed(2).replace(".", ",");
+        const m = R.main[0] || { d: "D04", t: 1 };
+        const activeSteps = PK[m.d][m.t] || [1, 2];
+        const f3 = activeSteps
+          .filter((s) => !(R.delay && m.d == "D03" && s == 3))
+          .slice(0, 3);
+
+        let h = `<div class="flex flex-col gap-gutter-xl">
+          <header class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest text-light-primary dark:text-dark-primary">LAPORAN ANALISIS</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Hasil skrining</h1>
+          </header>`;
+
+        if (R.none) {
+          h += `
+            <article class="rounded-xl border-2 border-light-primary dark:border-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Belum terlihat indikasi kuat</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Dari jawaban Anda, belum ada pola gejala yang cukup kuat untuk mengarah ke salah satu dari empat kondisi yang dinilai.
+              </p>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md">Tips pencegahan umum</h3>
+              <ul class="list-disc pl-gutter-lg flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <li>Jaga tidur teratur 7–9 jam dan makan teratur.</li>
+                <li>Sisihkan waktu istirahat dan aktivitas yang Anda nikmati setiap pekan.</li>
+                <li>Ceritakan beban kuliah kepada teman, keluarga, atau dosen wali sebelum menumpuk.</li>
+                <li>Ulangi skrining dalam 14 hari, atau lebih cepat bila keluhan menetap atau bertambah berat.</li>
+              </ul>
+            </article>
+          `;
+        } else {
+          h += `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+              <article class="lg:col-span-7 rounded-xl border-2 border-light-primary dark:border-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary">Diagnosis Utama</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-light-primary dark:text-dark-primary tabular-nums">${pc(m.cf)}% CF</span>
+                </div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">${DG[m.d]}</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  ${pc(m.cf)}% keyakinan sistem (bukan tingkat keparahan), kepastian ${cat(m.cf).toLowerCase()}.
+                </p>
+                <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <p data-design-text-token="title-md" class="font-title text-title-md mb-gutter-sm">Mulai dari ini:</p>
+                  <ol class="list-decimal pl-gutter-lg flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                    ${f3.map((s) => `<li>${ST[m.d][s]}</li>`).join("")}
+                  </ol>
+                </div>
+              </article>
+
+              <article data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="lg:col-span-5 rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Perbandingan Persentase CF</h3>
+                <div class="w-full overflow-x-auto">
+                  <table class="w-full border-collapse text-left">
+                    <thead>
+                      <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                        <th scope="col" class="py-gutter-xs pr-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">#</th>
+                        <th scope="col" class="py-gutter-xs pr-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Diagnosis</th>
+                        <th scope="col" class="py-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">CF</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                      ${R.main
+                        .map(
+                          (r, idx) => `
+                        <tr>
+                          <td class="py-gutter-sm pr-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">#${idx + 1}</td>
+                          <td class="py-gutter-sm pr-gutter-sm font-body text-body-sm font-semibold text-light-on-surface dark:text-dark-on-surface">${DG[r.d]}</td>
+                          <td class="py-gutter-sm font-mono text-mono-sm font-semibold tabular-nums text-right text-light-primary dark:text-dark-primary">${pc(r.cf)}%</td>
+                        </tr>`
+                        )
+                        .join("")}
+                    </tbody>
+                  </table>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-auto">
+                  Persentase menunjukkan keyakinan sistem, bukan tingkat keparahan kondisi.
+                </p>
+              </article>
+            </div>
+          `;
+        }
+
+        if (R.notes.length) {
+          h += `<div class="flex flex-col gap-gutter-xs">${R.notes
+            .map(
+              (n) =>
+                `<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${n}</p>`
+            )
+            .join("")}</div>`;
+        }
+
+        if (R.combo) {
+          const lab = (d, n) => (EV[d].includes(n) ? "ada dasar literatur" : "praktik lazim");
+          h += `
+            <article class="rounded-xl border border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm">R24 · Rencana gabungan</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">Burnout dan imposter syndrome sekaligus</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Keduanya sama-sama melibatkan keraguan pada kemampuan diri, jadi dua langkah inti ini dijalankan bersamaan.</p>
+              <ol class="list-decimal pl-gutter-lg flex flex-col gap-gutter-xs font-body text-body-md">
+                <li>${ST.D01[1]} <span class="inline-block px-gutter-sm py-0.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest font-label text-label-sm">${lab("D01", 1)}</span></li>
+                <li>${ST.D02[2]} <span class="inline-block px-gutter-sm py-0.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest font-label text-label-sm">${lab("D02", 2)}</span></li>
+              </ol>
+            </article>
+          `;
+        }
+
+        R.main.forEach((r, idx) => {
+          const rawSteps = PK[r.d][r.t] || [1, 2];
+          const steps = rawSteps.filter((s) => !(R.delay && r.d == "D03" && s == 3));
+          const refer = r.t >= 2;
+          h += `
+            <article class="rounded-xl border ${idx === 0 ? "border-light-primary dark:border-dark-primary" : "border-light-outline-variant dark:border-dark-outline-variant"} bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+                  #${idx + 1} · ${idx === 0 ? "Diagnosis Utama" : "Diagnosis Pembanding"}
+                </span>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">${cat(r.cf)}</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm">${TL[r.t]}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">${DG[r.d]}</h2>
+                <div class="font-display text-display-lg-mobile md:text-display-lg text-light-primary dark:text-dark-primary tabular-nums">${pc(r.cf)}%</div>
+              </div>
+
+              <div class="relative h-3 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest my-gutter-xs" aria-hidden="true">
+                <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width:${r.cf * 100}%"></div>
+                <span class="absolute top-[-4px] bottom-[-4px] w-px bg-light-on-surface/40 dark:bg-dark-on-surface/40" style="left:40%"></span>
+                <span class="absolute top-[-4px] bottom-[-4px] w-px bg-light-on-surface/40 dark:bg-dark-on-surface/40" style="left:70%"></span>
+                <span class="absolute top-[-4px] bottom-[-4px] w-px bg-light-on-surface/40 dark:bg-dark-on-surface/40" style="left:90%"></span>
+              </div>
+
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md mb-gutter-sm">Langkah awal untuk Anda</h3>
+                <ol class="list-decimal pl-gutter-lg flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  ${steps
+                    .map(
+                      (s) =>
+                        `<li>${ST[r.d][s]} <span class="inline-block px-gutter-sm py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${EV[r.d].includes(s) ? "ada dasar literatur" : "praktik lazim"}</span></li>`
+                    )
+                    .join("")}
+                </ol>
+              </div>
+
+              ${R.delay && r.d == "D03" ? `<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Langkah meningkatkan keterlibatan ditunda dulu sampai pemulihan berjalan.</p>` : ""}
+              ${
+                refer
+                  ? `<div role="alert" class="p-gutter-md rounded border border-light-tertiary dark:border-dark-tertiary bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-body text-body-md">${
+                      r.t == 3
+                        ? "Kepastian sangat tinggi. Sebaiknya segera temui konselor kampus atau psikolog."
+                        : "Kepastian tinggi. Sebaiknya Anda berkonsultasi dengan konselor kampus atau psikolog."
+                    }</div>`
+                  : ""
+              }
+
+              <details class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <summary class="cursor-pointer font-label text-label-lg text-light-primary dark:text-dark-primary py-gutter-xs">Mengapa hasilnya begini?</summary>
+                <div class="mt-gutter-sm flex flex-col gap-gutter-sm">
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Aturan terpicu: ${r.fired.join(", ")}.</p>
+                  <div class="w-full overflow-x-auto">
+                    <table class="w-full border-collapse text-left">
+                      <thead>
+                        <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                          <th class="py-gutter-xs pr-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Gejala</th>
+                          <th class="py-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">CF</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                        ${
+                          r.sy.length
+                            ? r.sy
+                                .map(
+                                  (s) =>
+                                    `<tr><td class="py-gutter-xs pr-gutter-sm font-body text-body-sm">G${String(s[0]).padStart(2, "0")} ${SY[s[0] - 1][2]}</td><td class="py-gutter-xs font-mono text-mono-sm tabular-nums text-right">${s[1].toFixed(2).replace(".", ",")}</td></tr>`
+                                )
+                                .join("")
+                            : `<tr><td colspan="2" class="py-gutter-xs font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Semua gejala untuk kondisi ini dijawab 1 (tidak pernah).</td></tr>`
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CF gejala = CF pakar × jawaban Anda, lalu digabung: CF baru = CF lama + CF n × (1 − CF lama).</p>
+                </div>
+              </details>
+            </article>
+          `;
+        });
+
+        if (R.add.length) {
+          h += `
+            <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg">Tambahan sesuai gejala Anda</h3>
+              <ul class="list-disc pl-gutter-lg flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                ${R.add.map((a) => `<li>${a}</li>`).join("")}
+              </ul>
+            </article>
+          `;
+        }
+
+        if (R.main.every((r) => r.t <= 1)) {
+          h += `
+            <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg">Pantau perkembangannya</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ulangi skrining dalam 14 hari. Bila tidak membaik, tingkat penanganan naik satu tingkat.</p>
+              </div>
+              <button type="button" onclick="remind()" class="shrink-0 min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-primary dark:border-dark-primary font-label text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-container-lowest dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                Ingatkan 14 hari
+              </button>
+            </article>
+          `;
+        }
+
+        h += `
+          <div class="no-print flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+              <span>Cetak hasil</span>
+            </button>
+            <button type="button" onclick="ans=Array(26).fill(null);safe=null;go('home')" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+              Ulangi dari awal
+            </button>
+          </div>
+        </div>`;
+
+        app.innerHTML = h;
+      }
+
+      function remind() {
+        try {
+          const d = new Date(Date.now() + 14 * 864e5);
+          localStorage.setItem("mind_remind", d.toISOString());
+          alert("Pengingat tersimpan di perangkat ini. Pengingat muncul di beranda saat Anda membuka MindAcademia.");
+        } catch (e) {
+          alert("Penyimpanan tidak tersedia di peramban ini.");
+        }
+      }
+
+      function expert() {
+        app.innerHTML = `
+          <div class="flex flex-col gap-gutter-xl">
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest text-light-primary dark:text-dark-primary">KONFIGURASI BOBOT</span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Panel pakar</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Ubah nilai CF pakar (0 sampai 1) tanpa mengubah kode. Perubahan tersimpan di perangkat ini.
+              </p>
+            </header>
+
+            <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              ${SY.map(
+                (s, i) => `
+                <div class="p-gutter-md grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-center">
+                  <label for="c${i}" class="sm:col-span-9 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                    <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary mr-gutter-xs">G${String(i + 1).padStart(2, "0")} (${s[0]})</span>
+                    ${s[2]}
+                  </label>
+                  <div class="sm:col-span-3">
+                    <input id="c${i}" type="number" min="0" max="1" step="0.05" value="${CP[i]}" class="w-full min-h-[44px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary" />
+                  </div>
+                </div>`
+              ).join("")}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <button type="button" onclick="saveCF()" class="inline-flex items-center justify-center min-h-[44px] px-gutter-xl py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+                Simpan CF
+              </button>
+              <button type="button" onclick="CP=SY.map(s=>s[1]);try{localStorage.removeItem('mind_cf')}catch(e){};expert()" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                Kembalikan bawaan
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function saveCF() {
+        const n = SY.map((s, i) =>
+          Math.min(1, Math.max(0, parseFloat($("c" + i).value) || 0))
+        );
+        CP = n;
+        try {
+          localStorage.setItem("mind_cf", JSON.stringify(n));
+          alert("CF pakar tersimpan.");
+        } catch (e) {
+          alert("Penyimpanan tidak tersedia; perubahan berlaku sampai halaman ditutup.");
+        }
+      }
+
+      initTheme();
+      draw();
+      runPreloader();
+    </script>
+  
+
+</body></html>
